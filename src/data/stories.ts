@@ -4,7 +4,7 @@
  * Age-respectful sci-fi stories for 8-9 year old readers.
  * Books 1–7 are the original Earth/Moon/Mars campaign.
  * Books 8–22 (NEXT_STORIES) continue the Zib missions past Mars.
- * Image files for 8–22 may arrive later; StoryReader hides a missing webp.
+ * Books 8–22 use public/stories/storyN/pageM.webp; StoryReader hides a missing webp.
  */
 
 import type { Story, StoryParagraph } from '../types';

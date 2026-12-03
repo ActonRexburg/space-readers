@@ -4,9 +4,9 @@
  * Difficulty ramps from blends → vowel teams → r-controlled →
  * multisyllable. Page length grows from ~2–3 sentences to ~5–7.
  * Kids are struggling 8–9 year olds: keep it decodable and fun.
- * Image slots use stories/storyN/pageM.webp (files may arrive later).
- * Coordinator art prompts live in /new-story-image-prompts.json keyed
- * by those filenames. StoryReader hides a missing webp (no broken icon).
+ * Image slots use stories/storyN/pageM.webp (coordinator art in
+ * public/stories/story8–22). Prompts are in new-story-image-prompts.json.
+ * StoryReader still hides a missing webp so a future gap is not a broken icon.
  */
 
 import type { Story, StoryParagraph } from '../types';

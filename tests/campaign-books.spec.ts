@@ -199,7 +199,16 @@ test('Bridge star map lists all eight campaign planets', async ({ page }) => {
   }
 });
 
-test('missing sequel page art hides the image slot', async ({ page }) => {
+async function expectPageImage(page: Page, srcPattern: RegExp) {
+  const img = page.getByTestId('story-page-image');
+  await expect(img).toBeVisible();
+  await expect(img).toHaveAttribute('src', srcPattern);
+  await expect.poll(async () =>
+    img.evaluate((el) => (el as HTMLImageElement).naturalWidth)
+  ).toBeGreaterThan(10);
+}
+
+test('sequel page shows its picture and still has no sentence 🔊', async ({ page }) => {
   await seedPlayer(page, {
     currentRank: 'Pilot',
     fuelCredits: 180,
@@ -212,8 +221,7 @@ test('missing sequel page art hides the image slot', async ({ page }) => {
   // Word spans are inline-block (mx-1), so DOM text has no spaces.
   await expect(page.locator('p.story-text-large').first()).toContainText(/lefttheredplanet/i);
   await expect(page.locator('p.story-text-large .speak-btn')).toHaveCount(0);
-  // No file on disk yet — img must not stay as a broken icon.
-  await expect(page.getByTestId('story-page-image')).toHaveCount(0);
+  await expectPageImage(page, /stories\/story8\/page1\.webp/);
 });
 
 async function screenshotStory(
@@ -239,6 +247,7 @@ test('short early sequel page on Chromebook and phone', async ({ page }) => {
   await openBridge(page);
   await acceptMissionAndOpenStory(page, 'The Storm Belt');
   await expect(page.locator('p.story-text-large').first()).toContainText(/lefttheredplanet/i);
+  await expectPageImage(page, /stories\/story8\/page1\.webp/);
   await screenshotStory(
     page,
     1366,
@@ -287,6 +296,7 @@ test('long late sequel page on Chromebook and phone', async ({ page }) => {
   }
   await expect(page.getByRole('button', { name: '✓ Finish' })).toBeVisible();
   await expect(page.getByText(/Ready,teacher/i)).toBeVisible();
+  await expectPageImage(page, /stories\/story22\/page14\.webp/);
   // Long page may scroll inside the reader; Next/Finish stays on screen.
   const finish = page.getByRole('button', { name: '✓ Finish' });
   await expect(finish).toBeInViewport();
