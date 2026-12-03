@@ -1,30 +1,15 @@
 /**
  * Pre-written Decodable Stories
- * 
+ *
  * Age-respectful sci-fi stories for 8-9 year old readers.
- * Focus on CVC words, simple digraphs, and limited sight words.
- * Each story helps Zib the alien learn English words.
+ * Books 1–7 are the original Earth/Moon/Mars campaign.
+ * Books 8–22 (NEXT_STORIES) continue the Zib missions past Mars.
+ * Image files for 8–22 may arrive later; StoryReader hides a missing webp.
  */
 
-import { v4 as uuidv4 } from 'uuid';
 import type { Story, StoryParagraph } from '../types';
-import { parseTextToWords } from '../services/phonics';
-
-// Helper to create a story paragraph
-function createParagraph(text: string): StoryParagraph {
-  return {
-    id: uuidv4(),
-    words: parseTextToWords(text),
-    rawText: text
-  };
-}
-
-function withPageImages(storyNumber: number, paragraphs: StoryParagraph[]): StoryParagraph[] {
-  return paragraphs.map((paragraph, index) => ({
-    ...paragraph,
-    image: `stories/story${storyNumber}/page${index + 1}.webp`
-  }));
-}
+import { NEXT_STORIES } from './stories-next';
+import { createParagraph, withPageImages } from './storyPages';
 
 // Helper to extract all patterns from a story
 function extractStoryPatterns(paragraphs: StoryParagraph[]): string[] {
@@ -204,7 +189,8 @@ export const STORIES: Story[] = [
     difficultyLevel: 3,
     missionId: 'mission-3',
     storyContext: "The ultimate mission! Land on the legendary Red Planet and make history."
-  }
+  },
+  ...NEXT_STORIES
 ];
 
 // Get a story by ID

@@ -75,11 +75,11 @@ function boxesOverlap(
 
 test('mission map marks Earth current and later planets locked for a new Cadet', () => {
   const nodes = getMissionMap([], 'Cadet');
-  expect(nodes.map((n) => [n.mission.planetId, n.status, n.playable])).toEqual([
-    ['earth', 'current', true],
-    ['moon', 'locked', false],
-    ['mars', 'locked', false]
+  expect(nodes.map((n) => n.mission.planetId)).toEqual([
+    'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'home'
   ]);
+  expect(nodes[0]).toMatchObject({ status: 'current', playable: true });
+  expect(nodes.slice(1).every((n) => n.status === 'locked' && !n.playable)).toBe(true);
 });
 
 test('completed First Contact then current is the Moon', () => {

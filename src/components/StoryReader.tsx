@@ -34,6 +34,8 @@ export function StoryReader({ story, onComplete, onExit }: StoryReaderProps) {
   const [decodedWords, setDecodedWords] = useState<Set<string>>(new Set());
   const [currentParagraph, setCurrentParagraph] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
+  // Hide the slot when the webp is not on disk yet (sequel books 8–22).
+  const [imageFailed, setImageFailed] = useState(false);
   const startTimeRef = useRef<number | null>(null);
   const { triggerWordCracked, triggerKeepTrying } = useZibClips();
   const wordsDecodedThisSession = useRef<string[]>([]);
@@ -132,6 +134,10 @@ export function StoryReader({ story, onComplete, onExit }: StoryReaderProps) {
   const nextImage = story.paragraphs[currentParagraph + 1]?.image;
 
   useEffect(() => {
+    setImageFailed(false);
+  }, [pageImage]);
+
+  useEffect(() => {
     if (!nextImage) return;
     const preload = new Image();
     preload.src = resolveAssetUrl(nextImage);
@@ -189,7 +195,7 @@ export function StoryReader({ story, onComplete, onExit }: StoryReaderProps) {
 
       <div className="flex-1 overflow-y-auto p-4 sm:p-6">
         <div className="max-w-3xl mx-auto space-y-4">
-          {pageImage && (
+          {pageImage && !imageFailed && (
             <img
               src={resolveAssetUrl(pageImage)}
               alt=""
@@ -197,6 +203,7 @@ export function StoryReader({ story, onComplete, onExit }: StoryReaderProps) {
               decoding="async"
               data-testid="story-page-image"
               className="story-page-image"
+              onError={() => setImageFailed(true)}
             />
           )}
           {ranges.map((range, si) => (
