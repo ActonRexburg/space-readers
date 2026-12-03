@@ -387,6 +387,15 @@ body[data-overlay-lock='true'] {
   background: rgba(0, 245, 255, 0.06);
 }
 
+/* Longer late-campaign pages: keep Next/Back on screen; the sentence
+   block already lives in overflow-y auto. Shrink art a bit on short
+   Chromebooks so 5–7 sentences can scroll without covering the CTA. */
+@media (max-height: 800px) {
+  .story-page-image {
+    max-height: 28vh;
+  }
+}
+
 @media (min-width: 768px) {
   .story-text-large {
     font-size: 2rem; /* 32px on larger screens */
@@ -1501,12 +1510,20 @@ button, .touch-button, .word-highlight, .profile-card, .interest-tile {
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: minmax(8rem, 1fr) minmax(0, 1.7fr) minmax(8rem, 1fr);
-  grid-template-areas: "done current upcoming";
+  /* Stacked rails: with 8 campaign planets the old 3-column layout
+     hid Moon–Saturn beside the hero. Upcoming/done are full-width
+     rows (scroll if a tiny phone still overflows). */
+  grid-template-columns: 1fr;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "upcoming"
+    "current"
+    "done";
   align-items: center;
   min-height: 0;
   min-width: 0;
-  padding: 0.85rem 1.6rem 0.2rem;
+  /* Extra top padding so the planet rail sits below the canopy lip. */
+  padding: 1.7rem 1.6rem 0.2rem;
   overflow: visible;
 }
 
@@ -1514,11 +1531,15 @@ button, .touch-button, .word-highlight, .profile-card, .interest-tile {
   grid-area: done;
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
-  gap: clamp(1rem, 3vw, 2.8rem);
-  padding: 0 0.5rem;
+  justify-content: center;
+  gap: clamp(0.55rem, 1.8vw, 1.5rem);
+  padding: 0.15rem 0.5rem 0.35rem;
   z-index: 2;
   width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
 }
 
 .star-map-current {
@@ -1535,23 +1556,32 @@ button, .touch-button, .word-highlight, .profile-card, .interest-tile {
   grid-area: upcoming;
   display: flex;
   align-items: center;
-  justify-content: space-evenly;
-  gap: clamp(1rem, 3.4vw, 2.8rem);
-  padding: 0 0.5rem;
+  justify-content: center;
+  gap: clamp(0.55rem, 1.8vw, 1.5rem);
+  padding: 0.35rem 0.5rem 0.15rem;
   z-index: 2;
   width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
 }
 
-.star-map-done .planet-node:nth-child(1) {
-  transform: translateY(14%);
+/* Gentle path wave, only downward so nodes stay under the canopy. */
+.star-map-upcoming .planet-node:nth-child(odd) {
+  transform: translateY(6%);
 }
 
-.star-map-upcoming .planet-node:nth-child(1) {
-  transform: translateY(-18%);
+.star-map-upcoming .planet-node:nth-child(even) {
+  transform: translateY(16%);
 }
 
-.star-map-upcoming .planet-node:nth-child(2) {
-  transform: translateY(8%);
+.star-map-done .planet-node:nth-child(odd) {
+  transform: translateY(4%);
+}
+
+.star-map-done .planet-node:nth-child(even) {
+  transform: translateY(12%);
 }
 
 .star-map-path {
@@ -1570,10 +1600,11 @@ button, .touch-button, .word-highlight, .profile-card, .interest-tile {
 
 .planet-node {
   position: relative;
-  width: clamp(72px, 9vw, 124px);
-  height: clamp(72px, 9vw, 124px);
+  width: clamp(48px, 5.5vw, 76px);
+  height: clamp(48px, 5.5vw, 76px);
   min-width: 44px;
   min-height: 44px;
+  flex: 0 0 auto;
   padding: 0;
   border: 0;
   background: transparent;
@@ -2097,14 +2128,16 @@ button, .touch-button, .word-highlight, .profile-card, .interest-tile {
   .star-map-upcoming,
   .star-map-done {
     flex-direction: column;
-    justify-content: center;
-    gap: 0.7rem;
+    justify-content: flex-start;
+    gap: 0.55rem;
     padding: 0.2rem 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: 18vh;
   }
 
-  .star-map-upcoming .planet-node:nth-child(1),
-  .star-map-upcoming .planet-node:nth-child(2),
-  .star-map-done .planet-node:nth-child(1) {
+  .star-map-upcoming .planet-node,
+  .star-map-done .planet-node {
     transform: none;
   }
 
