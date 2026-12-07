@@ -121,7 +121,7 @@ export function staticCatalog(): Array<{ kind: VoiceKind; text: string }> {
     lines.push({ kind: 'control', text: promotionConfirmedLine(rank) });
     lines.push({ kind: 'control', text: promotedToLine(rank) });
   }
-  for (const planet of ['Earth', 'Moon', 'Mars', 'Jupiter']) {
+  for (const planet of ['Earth', 'Moon', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Home']) {
     lines.push({ kind: 'control', text: planetUnlockedLine(planet) });
   }
 

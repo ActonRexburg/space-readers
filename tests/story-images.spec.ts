@@ -1,6 +1,6 @@
 /**
  * Premade books show a small page picture above the sentence.
- * Sentences still have no 🔊. Missing image must not be required.
+ * Sentences still have no 🔊. Books 8–22 now ship the same small webps.
  */
 import { existsSync } from 'node:fs';
 import { test, expect, type Page } from '@playwright/test';

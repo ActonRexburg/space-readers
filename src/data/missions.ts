@@ -1,8 +1,12 @@
 /**
  * Mission Data
- * 
+ *
  * Missions provide narrative framing for the reading activities.
  * Each mission involves helping Zib learn to read English.
+ *
+ * Campaign path: Earth → Moon → Mars → Jupiter → Saturn → Uranus →
+ * Neptune → Home. Missions 4–8 are sequels after PR #20; existing
+ * profiles keep saved progress and just see later planets locked.
  */
 
 import type { Mission } from '../types';
@@ -68,6 +72,106 @@ export const MISSIONS: Mission[] = [
     starReward: 20,
     unlocksRank: 'Commander',
     unlocksPlanet: 'jupiter'
+  },
+  {
+    id: 'mission-4',
+    title: 'Jupiter Storms',
+    description: 'Fly the storm belt with Zib.',
+    planetId: 'jupiter',
+    briefing: 'Jupiter has huge storms. Help Zib read the path through.',
+    alienDialogue: [
+      'The giant world is loud! The wind is so strong.',
+      'Chip wants to hide. I want to be brave.',
+      'If we read the map, we can slip past the storms.',
+      'Stay with me, friend. We can do this.'
+    ],
+    completionMessage: 'You made it through the storms. Saturn is next!',
+    storyIds: ['story-8-storm-belt', 'story-9-giants-eye', 'story-10-chip-clouds'],
+    requiredRank: 'Pilot',
+    prerequisiteMissions: ['mission-3'],
+    fuelReward: 80,
+    starReward: 12,
+    unlocksPlanet: 'saturn'
+  },
+  {
+    id: 'mission-5',
+    title: 'Saturn Rings',
+    description: 'Sail the ice rings with Zib.',
+    planetId: 'saturn',
+    briefing: 'Saturn has a bright ring road. Help Zib keep the ship on the path.',
+    alienDialogue: [
+      'The rings look like a road of light!',
+      'Ice chunks float by like little boats.',
+      'I will read each mark. You steer.',
+      'A gold moon waits at the end.'
+    ],
+    completionMessage: 'The rings are behind you. The ice giants wait.',
+    storyIds: ['story-11-ring-road', 'story-12-gold-moon', 'story-13-ice-light'],
+    requiredRank: 'Pilot',
+    prerequisiteMissions: ['mission-4'],
+    fuelReward: 85,
+    starReward: 14,
+    unlocksPlanet: 'uranus'
+  },
+  {
+    id: 'mission-6',
+    title: 'Ice Giant',
+    description: 'Dock at a far star port.',
+    planetId: 'uranus',
+    briefing: 'This ice giant spins the wrong way. Help Zib read the port chart.',
+    alienDialogue: [
+      'The port lights look like a short row of stars.',
+      'Storms here turn the wrong way. That is tricky.',
+      'I want to send a letter home. Will you help me write?',
+      'We are far, but we are not lost.'
+    ],
+    completionMessage: 'Zib wrote home. Neptune is the last ice giant.',
+    storyIds: ['story-14-star-port', 'story-15-purple-storm', 'story-16-zibs-letter'],
+    requiredRank: 'Commander',
+    prerequisiteMissions: ['mission-5'],
+    fuelReward: 90,
+    starReward: 16,
+    unlocksPlanet: 'neptune'
+  },
+  {
+    id: 'mission-7',
+    title: 'Neptune Deep',
+    description: 'Find the lost beacon.',
+    planetId: 'neptune',
+    briefing: 'A lost beacon pings from the deep. Help Zib decode it.',
+    alienDialogue: [
+      'The sea below has no ground. Only wind.',
+      'Seven pings, then a gap. I can count that.',
+      'If we read the code, we can find the way home.',
+      'I am ready. Let us dive.'
+    ],
+    completionMessage: 'The beacon is ours. Zib can see the home star.',
+    storyIds: ['story-17-dark-blue-sea', 'story-18-lost-beacon', 'story-19-friends-deep'],
+    requiredRank: 'Commander',
+    prerequisiteMissions: ['mission-6'],
+    fuelReward: 95,
+    starReward: 18,
+    unlocksPlanet: 'home'
+  },
+  {
+    id: 'mission-8',
+    title: 'Home Star',
+    description: 'Take Zib home.',
+    planetId: 'home',
+    briefing: 'One last jump. Help Zib land at the home star and read to the kids.',
+    alienDialogue: [
+      'That green star is my sky. I can see it now.',
+      'I will read to my sister. Every word you taught me.',
+      'I was lost. You did not give up.',
+      'Ready, teacher? I am ready, reader.'
+    ],
+    completionMessage: 'Zib is home, and Zib is a reader. The sky is full of words.',
+    storyIds: ['story-20-last-jump', 'story-21-home-star', 'story-22-readers-sky'],
+    requiredRank: 'Captain',
+    prerequisiteMissions: ['mission-7'],
+    fuelReward: 120,
+    starReward: 25,
+    unlocksRank: 'Admiral'
   }
 ];
 

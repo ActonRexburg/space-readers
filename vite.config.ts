@@ -45,7 +45,8 @@ export default defineConfig({
       workbox: {
         // Bump so Chromebooks stuck on an old SW drop stale caches on activate.
         // dyslexia = self-hosted OpenDyslexic woff2 in public/fonts (SIL OFL).
-        cacheId: 'sr-2026-11-zib-wave',
+        // sequel-art = 166 new story webps in public/stories/story8–22.
+        cacheId: 'sr-2026-12-sequel-art',
         // Deletes leftover audio-cache* runtime caches on activate. public/
         // copies next to sw.js so this relative importScripts URL resolves.
         importScripts: ['sw-purge-audio-cache.js'],
@@ -112,13 +113,14 @@ export default defineConfig({
             }
           },
           // Premade story page art. Also in precache via globPatterns webp.
+          // v2 + 250 entries so books 8–22 (166 pages) are not LRU-evicted.
           {
             urlPattern: /\/stories\/.*\.webp$/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'story-art-cache-v1',
+              cacheName: 'story-art-cache-v2',
               expiration: {
-                maxEntries: 80,
+                maxEntries: 250,
                 maxAgeSeconds: 60 * 60 * 24 * 365
               },
               cacheableResponse: {
